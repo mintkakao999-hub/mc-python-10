@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마인크래프트가 바뀌는 코드 10개</title>
+<style>
+:root{color-scheme:light;--ink:#16293d;--muted:#496075;--brand:#14684e;--paper:#f3f7fb;--line:#cbd8e5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1030px;margin:auto;padding:44px 24px 56px}
+h1{font-size:clamp(1.85rem,5vw,3rem);letter-spacing:-.055em;line-height:1.25;margin:0 0 14px}
+.intro{font-size:1.05em;margin:0 0 27px;color:var(--muted)}
+.steps{margin:0 0 22px;padding:12px 18px;background:white;border-left:5px solid var(--brand)}
+.steps p{margin:3px 0}.steps strong{color:var(--brand)}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 24px;font-size:.92em}
+a{color:#14558c;text-underline-offset:3px}
+details{background:white;margin:0 0 11px;border:1px solid var(--line);border-radius:10px;scroll-margin-top:16px}
+summary{cursor:pointer;padding:13px 17px;font-size:1.13em;font-weight:700}
+summary::marker{color:var(--brand)}
+summary kbd{float:right;margin-left:8px}
+kbd{font:600 .94em ui-monospace,Consolas,monospace;color:#12513e;background:#e1f2e9;padding:3px 8px;border-radius:5px}
+section{padding:0 16px 16px}
+section p{margin:4px 0 10px}
+.code-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:12px 0 8px}
+button{appearance:none;background:#14684e;border:1px solid transparent;border-radius:7px;color:white;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.2;padding:9px 14px;cursor:pointer}
+button:hover{background:#0e513d}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1768af;outline-offset:3px}
+.status{color:var(--brand);font-size:.9rem}
+textarea{display:block;width:100%;background:#14263b;border:1px solid #344e69;border-radius:8px;color:#f7fbff;font:1rem/1.65 ui-monospace,Consolas,"Malgun Gothic",monospace;padding:14px;white-space:pre;resize:vertical;tab-size:4}
+small{color:var(--muted)}
+@media(max-width:480px){main{padding:24px 12px 36px}summary{font-size:1rem}.intro{font-size:.96rem}}
+</style></head><body><main>
+<h1>마인크래프트가 바뀌는 코드 10개</h1>
+<p class="intro">닭 비부터 슬라임 번지점프, 보물 레이더까지. 코드 하나를 골라 월드에서 직접 실행해 보세요.</p>
+<div class="steps"><p><strong>복사하기</strong> 원하는 예제를 열고 <b>코드 복사</b>를 누르세요.</p>
+<p><strong>실행하기</strong> 크리에이티브 평지의 빈 자리에서 <kbd>C</kbd>를 누르고 MakeCode의 새 프로젝트에서 <b>Python</b>을 선택하세요. 기본 코드를 교체하고 초록색 재생 버튼을 누르세요.</p>
+<p><strong>채팅에 입력하기</strong> 게임에서 <kbd>T</kbd>를 누르고 아래 실행어를 입력한 뒤 Enter를 누르세요.</p></div>
+<nav aria-label="예제로 이동"><a href="#code-01">01 하늘에서 닭이 내린다</a>
+<a href="#code-02">02 댄스 바닥이 색을 바꾼다</a>
+<a href="#code-03">03 슬라임 번지점프</a>
+<a href="#code-04">04 공중에 그리는 대형 하트</a>
+<a href="#code-05">05 금빛 발판에서 순간이동</a>
+<a href="#code-06">06 에이전트 네모 댄스</a>
+<a href="#code-07">07 눈앞에서 생기는 미로</a>
+<a href="#code-08">08 혜성의 다이아몬드 꼬리</a>
+<a href="#code-09">09 보물 레이더</a>
+<a href="#code-10">10 5초 질주 미션</a></nav>
+<details id="code-01" open>
+<summary>01 하늘에서 닭이 내린다 <kbd>chick</kbd></summary>
+<section aria-label="하늘에서 닭이 내린다">
+<p>머리 위에서 닭 5마리가 날갯짓하며 내려와요.</p>
+<p><b>해 보기</b> 하늘을 올려다보고 닭이 떨어지는 줄이 얼마나 넓은지 확인해요.</p>
+<p><b>바꿔 보기</b> 8을 12로 바꿔 더 높은 곳에서 내려오게 해 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-01">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-01" aria-label="하늘에서 닭이 내린다 Python 코드" readonly spellcheck="false" wrap="off" rows="6">def on_chick():
+    for i in range(5):
+        mobs.spawn(CHICKEN, pos(i - 2, 8, 5))
+
+player.on_chat(&quot;chick&quot;, on_chick)
+</textarea>
+</section></details>
+<details id="code-02">
+<summary>02 댄스 바닥이 색을 바꾼다 <kbd>disco</kbd></summary>
+<section aria-label="댄스 바닥이 색을 바꾼다">
+<p>5×5 무대가 빨강, 금색, 하늘색으로 두 번 바뀌어요.</p>
+<p><b>해 보기</b> 첫 색과 마지막 색을 맞혀 보고 버튼을 눌러 확인해요.</p>
+<p><b>바꿔 보기</b> 500을 900으로 바꿔 무대의 색이 천천히 바뀌게 해 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-02">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-02" aria-label="댄스 바닥이 색을 바꾼다 Python 코드" readonly spellcheck="false" wrap="off" rows="12">def on_disco():
+    start = player.position()
+    corner1 = positions.add(start, pos(-2, 0, 3))
+    corner2 = positions.add(start, pos(2, 0, 7))
+    colors = [REDSTONE_BLOCK, GOLD_BLOCK, DIAMOND_BLOCK]
+    for i in range(6):
+        blocks.fill(colors[i % 3], corner1, corner2,
+                    FillOperation.REPLACE)
+        loops.pause(500)
+
+player.on_chat(&quot;disco&quot;, on_disco)
+</textarea>
+</section></details>
+<details id="code-03">
+<summary>03 슬라임 번지점프 <kbd>bounce</kbd></summary>
+<section aria-label="슬라임 번지점프">
+<p>슬라임 매트가 생기고 10칸 위에서 떨어져 튕겨요.</p>
+<p><b>해 보기</b> 크리에이티브에서 비행을 끄고, 착지할 때 Shift를 누르지 않아요.</p>
+<p><b>바꿔 보기</b> 높이 10을 13으로 바꿔 얼마나 높이 튕기는지 비교해 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-03">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-03" aria-label="슬라임 번지점프 Python 코드" readonly spellcheck="false" wrap="off" rows="7">def on_bounce():
+    blocks.fill(SLIME_BLOCK, pos(-1, 0, 3), pos(1, 0, 5),
+                FillOperation.REPLACE)
+    player.teleport(pos(0, 10, 4))
+
+player.on_chat(&quot;bounce&quot;, on_bounce)
+</textarea>
+</section></details>
+<details id="code-04">
+<summary>04 공중에 그리는 대형 하트 <kbd>heart</kbd></summary>
+<section aria-label="공중에 그리는 대형 하트">
+<p>빨간 블록으로 나만의 공중 하트가 생겨요.</p>
+<p><b>해 보기</b> 조금 뒤로 물러나 그림을 보고, 블록으로 그림을 만드는 규칙을 찾아요.</p>
+<p><b>바꿔 보기</b> REDSTONE_BLOCK을 DIAMOND_BLOCK으로 바꿔 하늘색 하트를 만들어 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-04">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-04" aria-label="공중에 그리는 대형 하트 Python 코드" readonly spellcheck="false" wrap="off" rows="9">def on_heart():
+    for y in range(6):
+        for x in range(-3, 4):
+            if (y &lt; 5 and x * x &lt;= y * y
+                or y == 5 and x * x &gt;= 1 and x * x &lt;= 4):
+                blocks.place(REDSTONE_BLOCK, pos(x, y + 2, 6))
+
+player.on_chat(&quot;heart&quot;, on_heart)
+</textarea>
+</section></details>
+<details id="code-05">
+<summary>05 금빛 발판에서 순간이동 <kbd>warp</kbd></summary>
+<section aria-label="금빛 발판에서 순간이동">
+<p>공중에 금빛 섬을 만들고 그 위로 순간이동해요.</p>
+<p><b>해 보기</b> 섬 위에서 주위를 둘러본 뒤 걸어서 내려오거나 비행해요.</p>
+<p><b>바꿔 보기</b> 두 발판 모서리의 높이 4와 착지 높이 5를 각각 6과 7로 올려 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-05">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-05" aria-label="금빛 발판에서 순간이동 Python 코드" readonly spellcheck="false" wrap="off" rows="9">def on_warp():
+    blocks.fill(GOLD_BLOCK, pos(2, 4, 4), pos(6, 4, 8),
+                FillOperation.REPLACE)
+    blocks.place(DIAMOND_BLOCK, pos(2, 5, 4))
+    blocks.place(DIAMOND_BLOCK, pos(6, 5, 8))
+    player.teleport(pos(4, 5, 6))
+
+player.on_chat(&quot;warp&quot;, on_warp)
+</textarea>
+</section></details>
+<details id="code-06">
+<summary>06 에이전트 네모 댄스 <kbd>dance</kbd></summary>
+<section aria-label="에이전트 네모 댄스">
+<p>에이전트가 네 방향으로 움직여 출발점으로 돌아와요.</p>
+<p><b>해 보기</b> 에이전트가 한 바퀴 도는 동안 방향을 네 번 말해 봐요.</p>
+<p><b>바꿔 보기</b> 이동 거리 2를 3으로 바꿔 더 큰 네모를 돌아 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-06">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-06" aria-label="에이전트 네모 댄스 Python 코드" readonly spellcheck="false" wrap="off" rows="9">def on_dance():
+    agent.teleport_to_player()
+    for i in range(4):
+        agent.move(FORWARD, 2)
+        agent.turn(TurnDirection.RIGHT)
+        loops.pause(250)
+
+player.on_chat(&quot;dance&quot;, on_dance)
+</textarea>
+</section></details>
+<details id="code-07">
+<summary>07 눈앞에서 생기는 미로 <kbd>maze</kbd></summary>
+<section aria-label="눈앞에서 생기는 미로">
+<p>돌 벽이 나타나요. 좌우로 돌아 금 블록까지 가 보세요.</p>
+<p><b>해 보기</b> 비행을 끄고, 친구가 만든 통로를 15초 안에 통과해 봐요.</p>
+<p><b>바꿔 보기</b> 첫 안쪽 벽의 끝 X값 1을 0으로 바꿔 통로를 넓혀 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-07">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-07" aria-label="눈앞에서 생기는 미로 Python 코드" readonly spellcheck="false" wrap="off" rows="13">def maze_wall(x1, z1, x2, z2):
+    blocks.fill(STONE, pos(x1, 0, z1), pos(x2, 1, z2),
+                FillOperation.REPLACE)
+
+def on_maze():
+    maze_wall(-3, 2, -3, 8)
+    maze_wall(3, 2, 3, 8)
+    maze_wall(-3, 4, 1, 4)
+    maze_wall(-1, 6, 3, 6)
+    blocks.place(GOLD_BLOCK, pos(0, 0, 8))
+
+player.on_chat(&quot;maze&quot;, on_maze)
+</textarea>
+</section></details>
+<details id="code-08">
+<summary>08 혜성의 다이아몬드 꼬리 <kbd>comet</kbd></summary>
+<section aria-label="혜성의 다이아몬드 꼬리">
+<p>하늘에 사선으로 다이아몬드 꼬리가 생기고 끝에 금빛 표식이 나타나요.</p>
+<p><b>해 보기</b> 위쪽을 보면서 블록이 어떤 순서로 생기는지 추적해요.</p>
+<p><b>바꿔 보기</b> 220을 500으로 바꿔 꼬리가 생기는 속도를 낮춰 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-08">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-08" aria-label="혜성의 다이아몬드 꼬리 Python 코드" readonly spellcheck="false" wrap="off" rows="11">def on_comet():
+    start = player.position()
+    for i in range(7):
+        point = positions.add(start, pos(i - 3, 9 - i, 6))
+        blocks.place(DIAMOND_BLOCK, point)
+        loops.pause(220)
+    end = positions.add(start, pos(4, 2, 6))
+    blocks.place(GOLD_BLOCK, end)
+
+player.on_chat(&quot;comet&quot;, on_comet)
+</textarea>
+</section></details>
+<details id="code-09">
+<summary>09 보물 레이더 <kbd>hide → ping</kbd></summary>
+<section aria-label="보물 레이더">
+<p>보이지 않는 보물을 숨기고, 채팅 힌트로 찾으면 금 블록이 나타나요.</p>
+<p><b>해 보기</b> hide로 숨기고, 몇 칸씩 움직일 때마다 ping으로 거리를 확인해요.</p>
+<p><b>바꿔 보기</b> 발견 기준 1을 2로 바꿔 더 쉽게 찾아보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-09">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-09" aria-label="보물 레이더 Python 코드" readonly spellcheck="false" wrap="off" rows="16">treasure = world(0, 0, 0)
+hunting = False
+
+def hide_treasure():
+    global treasure
+    global hunting
+    offset = pos(randint(-4, 4), 0, randint(3, 7))
+    treasure = positions.add(player.position(), offset)
+    hunting = True
+    player.say(&quot;숨겼어요. 움직이면서 ping!&quot;)
+
+def ping_treasure():
+    global hunting
+    if not hunting:
+        player.say(&quot;hide로 먼저 보물을 숨겨요.&quot;)
+        return
+    here = player.position()
+    dx = here.get_value(Axis.X) - treasure.get_value(Axis.X)
+    dz = here.get_value(Axis.Z) - treasure.get_value(Axis.Z)
+    if dx &lt; 0:
+        dx = -dx
+    if dz &lt; 0:
+        dz = -dz
+    distance = dx + dz
+    if distance &lt;= 1:
+        hunting = False
+        blocks.place(GOLD_BLOCK, treasure)
+        player.say(&quot;보물 발견!&quot;)
+    else:
+        player.say(&quot;보물까지 &quot; + str(distance) + &quot;칸&quot;)
+
+player.on_chat(&quot;hide&quot;, hide_treasure)
+player.on_chat(&quot;ping&quot;, ping_treasure)
+</textarea>
+</section></details>
+<details id="code-10">
+<summary>10 5초 질주 미션 <kbd>dash</kbd></summary>
+<section aria-label="5초 질주 미션">
+<p>5초 안에 +Z 방향으로 6칸 가면 성공 메시지가 나와요.</p>
+<p><b>해 보기</b> 채팅을 닫자마자 Z 숫자가 커지는 쪽으로 달려요.</p>
+<p><b>바꿔 보기</b> 목표인 거리 6을 9로 바꿔 더 어렵게 해 보세요.</p>
+<div class="code-tools"><button type="button" data-copy="text-10">코드 복사</button><span class="status" role="status" aria-live="polite"></span></div>
+<textarea id="text-10" aria-label="5초 질주 미션 Python 코드" readonly spellcheck="false" wrap="off" rows="14">def on_dash():
+    start = player.position().get_value(Axis.Z)
+    blocks.place(GOLD_BLOCK, pos(2, 0, 6))
+    for i in range(5):
+        player.say(str(5 - i))
+        loops.pause(1000)
+    finish = player.position().get_value(Axis.Z)
+    if finish - start &gt;= 6:
+        player.say(&quot;성공! 골인!&quot;)
+    else:
+        player.say(&quot;다시 도전!&quot;)
+
+player.on_chat(&quot;dash&quot;, on_dash)
+</textarea>
+</section></details></main><script>
+document.querySelectorAll("button[data-copy]").forEach((button)=>{
+  button.addEventListener("click",async()=>{
+    const box=document.getElementById(button.dataset.copy);
+    const status=button.parentElement.querySelector(".status");
+    try {
+      await navigator.clipboard.writeText(box.value);
+      status.textContent="복사했어요.";
+      return;
+    } catch (_) {
+      box.focus({preventScroll:true});
+      box.select();
+      try {
+        if (document.execCommand("copy")) {
+          status.textContent="복사했어요.";
+          return;
+        }
+      } catch (_) {}
+      status.textContent="선택했어요. Ctrl+C를 누르세요.";
+    }
+  });
+});
+function openLinkedExample(){
+  const example=document.getElementById(location.hash.slice(1));
+  if (example?.tagName === "DETAILS"){
+    example.open=true;
+    requestAnimationFrame(()=>example.scrollIntoView({block:"start"}));
+  }
+}
+document.querySelectorAll("nav a").forEach((link)=>{
+  link.addEventListener("click",(event)=>{
+    const target=document.getElementById(link.getAttribute("href").slice(1));
+    if (!target) return;
+    event.preventDefault();
+    target.open=true;
+    target.scrollIntoView({block:"start"});
+    target.querySelector("summary").focus({preventScroll:true});
+  });
+});
+window.addEventListener("hashchange",openLinkedExample);
+openLinkedExample();
+</script></body></html>
